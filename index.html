@@ -5,58 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบสแกนเลขพัสดุ iData K3S</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 min-h-screen flex flex-col select-none">
+<body class="bg-slate-50 dark:bg-slate-950 min-h-screen flex flex-col select-none transition-colors duration-200">
 
   <!-- ส่วนหัว (Header) ขนาดกะทัดรัด -->
-  <header class="bg-blue-600 text-white px-3 py-2.5 shadow-md flex items-center justify-between gap-2 sticky top-0 z-40">
-    <!-- ฝั่งซ้าย: สแกน QR, ยอดรวม และชุดสวิตช์เปิด-ปิด -->
+  <header class="bg-blue-600 dark:bg-slate-900 dark:border-b dark:border-slate-800 text-white px-3 py-2.5 shadow-md flex items-center justify-between gap-2 sticky top-0 z-40 transition-colors duration-200">
+    <!-- ฝั่งซ้าย: สแกน QR (ปุ่มสลับโหมดมืด), ยอดรวม และชุดสวิตช์เปิด-ปิด -->
     <div class="flex items-center flex-wrap gap-2.5">
-      <!-- ป้าย สแกน QR -->
-      <div class="flex items-center space-x-1.5 shrink-0">
+      <!-- ปุ่ม สแกน QR (กดเพื่อสลับโหมดมืด / โหมดสว่าง) -->
+      <button 
+        type="button" 
+        id="darkModeToggleBtn" 
+        class="flex items-center space-x-1.5 shrink-0 px-2 py-1 rounded-xl hover:bg-blue-700/80 dark:hover:bg-slate-800 active:scale-95 transition cursor-pointer"
+        title="กดเพื่อสลับโหมดมืด / โหมดสว่าง">
         <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
         </svg>
         <span class="font-extrabold text-base tracking-tight text-white">สแกน QR</span>
-      </div>
+      </button>
 
       <!-- ยอดรวม -->
-      <div class="bg-blue-700/90 px-2.5 py-1.5 rounded-xl border border-blue-400/50 flex items-center space-x-1.5 shrink-0 shadow-inner">
-        <span class="text-xs text-blue-200 font-medium">รวม</span>
+      <div class="bg-blue-700/90 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-blue-400/50 dark:border-slate-700 flex items-center space-x-1.5 shrink-0 shadow-inner">
+        <span class="text-xs text-blue-200 dark:text-slate-400 font-medium">รวม</span>
         <span id="itemCount" class="font-extrabold text-base text-white">0</span>
       </div>
 
       <!-- สวิตช์ กันซ้ำ และ เสียง -->
-      <div class="flex items-center space-x-2.5 bg-blue-700/60 px-2.5 py-1.5 rounded-xl border border-blue-500/40">
+      <div class="flex items-center space-x-2.5 bg-blue-700/60 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-xl border border-blue-500/40 dark:border-slate-700">
         <!-- สวิตช์ กันซ้ำ -->
         <label class="inline-flex items-center gap-1.5 cursor-pointer select-none leading-none">
-          <span class="text-xs font-bold text-blue-50 leading-none">กันซ้ำ</span>
+          <span class="text-xs font-bold text-blue-50 dark:text-slate-200 leading-none">กันซ้ำ</span>
           <span class="relative inline-flex items-center h-4 w-8 shrink-0">
             <input type="checkbox" id="preventDuplicate" checked class="sr-only peer">
             <span class="w-8 h-4 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
           </span>
         </label>
 
-        <div class="w-[1px] h-4 bg-blue-500/50"></div>
+        <div class="w-[1px] h-4 bg-blue-500/50 dark:bg-slate-600"></div>
 
         <!-- สวิตช์ เสียง -->
         <label class="inline-flex items-center gap-1.5 cursor-pointer select-none leading-none">
-          <span class="text-xs font-bold text-blue-50 leading-none">เสียง</span>
+          <span class="text-xs font-bold text-blue-50 dark:text-slate-200 leading-none">เสียง</span>
           <span class="relative inline-flex items-center h-4 w-8 shrink-0">
             <input type="checkbox" id="soundEnabled" checked class="sr-only peer">
             <span class="w-8 h-4 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
           </span>
         </label>
       </div>
+
+      <!-- ปุ่ม QRชีตหลังบ้าน -->
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          id="openQrModalBtn"
+          class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-900 text-xs font-extrabold px-2.5 py-1.5 rounded-xl border border-amber-300/60 flex items-center gap-1.5 transition shadow-sm shrink-0"
+          title="QRชีตหลังบ้าน">
+          <span>QRชีตหลังบ้าน</span>
+        </button>
+      </div>
     </div>
 
     <!-- ฝั่งขวา: หมายเหตุคำแนะนำชิดขวาสุดให้ลูกศรชี้ตรงปุ่มคีย์บอร์ดด้านล่าง -->
     <div class="flex items-center justify-end">
-      <div class="flex items-center space-x-1.5 text-amber-100 font-semibold text-[11px] bg-blue-800/80 px-2.5 py-1.5 rounded-xl border border-blue-400/40 shadow-inner">
+      <div class="flex items-center space-x-1.5 text-amber-100 dark:text-amber-300 font-semibold text-[11px] bg-blue-800/80 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-blue-400/40 dark:border-slate-700 shadow-inner">
         <span class="leading-tight">สแกนแล้วไม่ขึ้นเลข? กดปุ่มตามลูกศรชี้ แล้วกดย้อนกลับ 1 ครั้งเพื่อซ่อนแป้นพิมพ์</span>
         <svg class="w-4 h-4 text-amber-300 shrink-0 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m0 0l-6-6m6 6l6-6"></path>
@@ -66,14 +86,14 @@
   </header>
 
   <!-- ส่วนควบคุมการสแกนและกรอกข้อมูล -->
-  <div class="bg-white px-3 py-2.5 shadow-sm border-b border-slate-200 sticky top-[52px] z-30">
+  <div class="bg-white dark:bg-slate-900 px-3 py-2.5 shadow-sm border-b border-slate-200 dark:border-slate-800 sticky top-[52px] z-30 transition-colors duration-200">
     <div class="relative flex items-center">
       <input 
         type="text" 
         id="barcodeInput" 
         inputmode="none"
         placeholder="กดปุ่มยิงบาร์โค้ด..." 
-        class="w-full bg-slate-50 border-2 border-blue-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 rounded-xl pl-3 pr-24 py-3 text-base font-bold text-slate-800 placeholder-slate-400 outline-none transition"
+        class="w-full bg-slate-50 dark:bg-slate-800 border-2 border-blue-400 dark:border-blue-500/70 focus:border-blue-600 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 rounded-xl pl-3 pr-24 py-3 text-base font-bold text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none transition"
         autocomplete="off"
       >
       <!-- สวิตช์เปิด/ปิดคีย์บอร์ด (ขนาดใหญ่เหมาะกับช่อง) -->
@@ -101,26 +121,26 @@
 
   <!-- พื้นที่แสดงรายการพัสดุที่สแกนแล้ว -->
   <main class="flex-1 px-3 py-2.5 overflow-y-auto pb-24">
-    <div id="emptyState" class="flex flex-col items-center justify-center py-12 text-center text-slate-400">
-      <div class="bg-slate-200/70 p-4 rounded-full mb-3">
-        <svg class="w-10 h-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div id="emptyState" class="flex flex-col items-center justify-center py-12 text-center text-slate-400 dark:text-slate-500">
+      <div class="bg-slate-200/70 dark:bg-slate-800 p-4 rounded-full mb-3">
+        <svg class="w-10 h-10 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
         </svg>
       </div>
-      <p class="font-bold text-slate-500 text-base">ยังไม่มีรายการพัสดุ</p>
-      <p class="text-xs text-slate-400 mt-1">กดปุ่มสแกนด้านข้างเครื่องเพื่อยิง</p>
+      <p class="font-bold text-slate-500 dark:text-slate-400 text-base">ยังไม่มีรายการพัสดุ</p>
+      <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">กดปุ่มสแกนด้านข้างเครื่องเพื่อยิง</p>
     </div>
 
     <ul id="scannedList" class="space-y-2"></ul>
   </main>
 
   <!-- แถบปุ่มควบคุมด้านล่าง (ติดขอบล่างตลอดเวลา) -->
-  <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-40">
+  <footer class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-3 py-2.5 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-40 transition-colors duration-200">
     <div class="grid grid-cols-3 gap-2.5">
       <button 
         type="button" 
         id="clearBtn" 
-        class="col-span-1 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-800 font-bold py-3.5 rounded-xl text-base transition flex items-center justify-center">
+        class="col-span-1 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 active:bg-slate-400 text-slate-800 dark:text-slate-200 font-bold py-3.5 rounded-xl text-base transition flex items-center justify-center">
         ล้างค่า
       </button>
       <button 
@@ -142,11 +162,11 @@
 
   <!-- Modal ยืนยันการล้างรายการทั้งหมด -->
   <div id="confirmModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-2xl text-center">
-      <h3 class="text-lg font-bold text-slate-800">ยืนยันการล้างรายการทั้งหมด?</h3>
-      <p class="text-sm text-slate-500 mt-1.5">รายการที่สแกนค้างไว้จะถูกลบทั้งหมด</p>
+    <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-2xl w-full max-w-xs p-5 shadow-2xl text-center">
+      <h3 class="text-lg font-bold text-slate-800 dark:text-white">ยืนยันการล้างรายการทั้งหมด?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">รายการที่สแกนค้างไว้จะถูกลบทั้งหมด</p>
       <div class="grid grid-cols-2 gap-3 mt-5">
-        <button id="cancelClearBtn" type="button" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base transition">ยกเลิก</button>
+        <button id="cancelClearBtn" type="button" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-base transition">ยกเลิก</button>
         <button id="confirmClearBtn" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base transition">ลบทิ้งเลย</button>
       </div>
     </div>
@@ -154,19 +174,103 @@
 
   <!-- Modal ยืนยันการลบทีละรายการ -->
   <div id="confirmItemModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-2xl text-center">
-      <h3 class="text-lg font-bold text-slate-800">ยืนยันการลบรายการนี้?</h3>
-      <p class="text-sm text-slate-500 mt-1.5">รายการพัสดุดังกล่าวจะถูกลบออกจากตาราง</p>
+    <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-2xl w-full max-w-xs p-5 shadow-2xl text-center">
+      <h3 class="text-lg font-bold text-slate-800 dark:text-white">ยืนยันการลบรายการนี้?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">รายการพัสดุดังกล่าวจะถูกลบออกจากตาราง</p>
       <div class="grid grid-cols-2 gap-3 mt-5">
-        <button id="cancelItemBtn" type="button" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base transition">ยกเลิก</button>
+        <button id="cancelItemBtn" type="button" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-base transition">ยกเลิก</button>
         <button id="confirmItemBtn" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base transition">ลบรายการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal สร้าง QR Code -->
+  <div id="qrModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-2xl w-full max-w-sm p-5 shadow-2xl text-center">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-slate-800 dark:text-white">สร้าง QR Code</h3>
+        <button id="closeQrModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ช่องกรอกข้อความหรือลิงก์ที่ต้องการสร้าง QR -->
+      <div class="text-left mb-3">
+        <label for="qrTextInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ลิงก์หรือข้อความสำหรับสร้าง QR:</label>
+        <div class="flex gap-1.5">
+          <input
+            type="text"
+            id="qrTextInput"
+            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:border-blue-500 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-white outline-none"
+            placeholder="พิมพ์ข้อความหรือวางลิงก์..."
+          >
+          <button
+            type="button"
+            id="resetQrToSheetBtn"
+            class="bg-blue-50 dark:bg-blue-900/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold text-xs px-2.5 py-2 rounded-xl shrink-0 border border-blue-200 dark:border-blue-800"
+            title="รีเซ็ตเป็นลิงก์ชีตหลังบ้าน">
+            ลิงก์ชีต
+          </button>
+        </div>
+      </div>
+
+      <!-- พื้นที่แสดงรูป QR Code -->
+      <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center mb-4">
+        <img
+          id="qrImage"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1_3dZNnkw--mvDAfDYA8JA_x1NROwuJscZG0H4zxJyVk%2Fedit%3Fgid%3D0%23gid%3D0"
+          alt="QR Code"
+          class="w-48 h-48 rounded-lg bg-white p-2 shadow-sm border border-slate-100"
+          onerror="this.src='https://placehold.co/220x220/ffffff/1e293b?text=QR+Error'"
+        >
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">ใช้กล้องหรือเครื่องสแกนยิง QR Code นี้ได้ทันที</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="copyQrLinkBtn" type="button" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+          คัดลอกลิงก์นี้
+        </button>
+        <button id="doneQrModalBtn" type="button" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition">
+          ปิดหน้าต่าง
+        </button>
       </div>
     </div>
   </div>
 
   <script>
     const scriptURL = 'https://script.google.com/macros/s/AKfycbzzlww8AXROufhrEu9d4zLjA_a98Bx5_SWFtKpU1R96Shh3H_xsaO4nYl7-ADHccXgJ/exec';
+    const sheetURL = 'https://docs.google.com/spreadsheets/d/1_3dZNnkw--mvDAfDYA8JA_x1NROwuJscZG0H4zxJyVk/edit?gid=0#gid=0';
     const STORAGE_KEY = 'idata_k3s_scanned_items';
+    const DARK_MODE_KEY = 'idata_k3s_dark_mode';
+
+    // ตั้งค่าโหมดมืดเริ่มต้นจากหน่วยความจำเครื่อง
+    const darkModeToggleBtn = document.getElementById('darkModeToggleBtn');
+    function applyDarkMode(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    try {
+      const savedDarkMode = localStorage.getItem(DARK_MODE_KEY) === 'true';
+      applyDarkMode(savedDarkMode);
+    } catch (e) {}
+
+    if (darkModeToggleBtn) {
+      darkModeToggleBtn.addEventListener('click', () => {
+        const isDark = !document.documentElement.classList.contains('dark');
+        applyDarkMode(isDark);
+        try {
+          localStorage.setItem(DARK_MODE_KEY, isDark);
+        } catch (e) {}
+        showToast(isDark ? 'เปิดโหมดมืดแล้ว' : 'เปลี่ยนเป็นโหมดสว่างแล้ว', isDark ? 'bg-slate-800 text-white border border-slate-700' : 'bg-blue-600 text-white');
+        keepFocus();
+      });
+    }
     
     // โหลดข้อมูลเก่าที่เคยสแกนค้างไว้จากหน่วยความจำเครื่อง
     let scannedItems = [];
@@ -205,6 +309,85 @@
     const confirmItemModal = document.getElementById('confirmItemModal');
     const cancelItemBtn = document.getElementById('cancelItemBtn');
     const confirmItemBtn = document.getElementById('confirmItemBtn');
+
+    const openQrModalBtn = document.getElementById('openQrModalBtn');
+    const qrModal = document.getElementById('qrModal');
+    const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+    const doneQrModalBtn = document.getElementById('doneQrModalBtn');
+    const qrTextInput = document.getElementById('qrTextInput');
+    const qrImage = document.getElementById('qrImage');
+    const resetQrToSheetBtn = document.getElementById('resetQrToSheetBtn');
+    const copyQrLinkBtn = document.getElementById('copyQrLinkBtn');
+
+    // ฟังก์ชันช่วยคัดลอกข้อความลง Clipboard (รองรับทั้งเบราว์เซอร์ทั่วไปและ iFrame)
+    function copyTextToClipboard(text, successMsg = 'คัดลอกลิงก์เรียบร้อยแล้ว!') {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'bg-emerald-600 text-white');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาลองใหม่', 'bg-rose-600 text-white');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // ฟังก์ชันอัปเดตรูป QR Code
+    function updateQrCodeImage(value) {
+      if (!qrImage) return;
+      const content = value.trim() || sheetURL;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(content)}`;
+    }
+
+    // เปิด Modal สร้าง QR
+    if (openQrModalBtn && qrModal) {
+      openQrModalBtn.addEventListener('click', () => {
+        if (qrTextInput) {
+          qrTextInput.value = sheetURL;
+          updateQrCodeImage(sheetURL);
+        }
+        qrModal.classList.remove('hidden');
+        qrModal.classList.add('flex');
+      });
+    }
+
+    // ปิด Modal สร้าง QR
+    function closeQrModal() {
+      if (qrModal) {
+        qrModal.classList.add('hidden');
+        qrModal.classList.remove('flex');
+      }
+      keepFocus();
+    }
+
+    if (closeQrModalBtn) closeQrModalBtn.addEventListener('click', closeQrModal);
+    if (doneQrModalBtn) doneQrModalBtn.addEventListener('click', closeQrModal);
+
+    if (qrTextInput) {
+      qrTextInput.addEventListener('input', (e) => {
+        updateQrCodeImage(e.target.value);
+      });
+    }
+
+    if (resetQrToSheetBtn) {
+      resetQrToSheetBtn.addEventListener('click', () => {
+        if (qrTextInput) {
+          qrTextInput.value = sheetURL;
+          updateQrCodeImage(sheetURL);
+        }
+      });
+    }
+
+    if (copyQrLinkBtn) {
+      copyQrLinkBtn.addEventListener('click', () => {
+        const val = qrTextInput ? qrTextInput.value.trim() : sheetURL;
+        copyTextToClipboard(val || sheetURL, 'คัดลอกข้อความ/ลิงก์แล้ว!');
+      });
+    }
 
     let isKeyboardOpen = false;
 
@@ -431,20 +614,20 @@
         scannedList.innerHTML = scannedItems.map((item, index) => {
           const orderNumber = total - index;
           return `
-            <li class="bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <li class="bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
               <div class="flex items-center space-x-2.5 overflow-hidden">
-                <span class="bg-blue-100 text-blue-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                <span class="bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
                   ${orderNumber}
                 </span>
                 <div class="truncate">
-                  <p class="font-bold text-slate-900 text-base leading-tight truncate select-all">${escapeHtml(item.code)}</p>
-                  <p class="text-xs text-slate-500 leading-tight mt-0.5">${item.time}</p>
+                  <p class="font-bold text-slate-900 dark:text-slate-100 text-base leading-tight truncate select-all">${escapeHtml(item.code)}</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-tight mt-0.5">${item.time}</p>
                 </div>
               </div>
               <button 
                 type="button" 
                 onclick="promptRemoveItem(${index})" 
-                class="text-rose-600 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 p-2 rounded-xl transition shrink-0 ml-2"
+                class="text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 active:bg-rose-200 p-2 rounded-xl transition shrink-0 ml-2"
                 title="ลบรายการนี้">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
