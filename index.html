@@ -33,24 +33,16 @@
         <span class="font-extrabold text-base tracking-tight text-white">สแกน QR</span>
       </button>
 
-      <!-- ยอดรวม -->
-      <div class="bg-blue-700/90 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-blue-400/50 dark:border-slate-700 flex items-center space-x-1.5 shrink-0 shadow-inner">
-        <span class="text-xs text-blue-200 dark:text-slate-400 font-medium">รวม</span>
-        <span id="itemCount" class="font-extrabold text-base text-white">0</span>
-      </div>
-
-      <!-- เมนู Drop-down รวมปุ่มตั้งค่า (กันซ้ำ, เสียง, QRชีตหลังบ้าน) -->
+      <!-- ยอดรวม ทำหน้าที่เป็นปุ่มเปิด-ปิดเมนู Drop-down ตั้งค่า -->
       <div class="relative" id="settingsDropdownWrapper">
         <button
           type="button"
           id="settingsDropdownBtn"
-          class="bg-blue-700/80 hover:bg-blue-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-xl border border-blue-400/50 dark:border-slate-700 flex items-center space-x-1.5 text-xs font-bold text-white shadow-sm active:scale-95 transition cursor-pointer"
-          title="เมนูตั้งค่า">
-          <svg class="w-4 h-4 text-blue-200 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-          </svg>
-          <span>ตั้งค่า</span>
-          <svg id="settingsDropdownArrow" class="w-3.5 h-3.5 text-blue-200 dark:text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          class="bg-blue-700/90 hover:bg-blue-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-xl border border-blue-400/50 dark:border-slate-700 flex items-center space-x-1.5 shrink-0 shadow-inner active:scale-95 transition cursor-pointer"
+          title="กดเพื่อเปิดเมนูตั้งค่า">
+          <span class="text-xs text-blue-200 dark:text-slate-400 font-medium">รวม</span>
+          <span id="itemCount" class="font-extrabold text-base text-white">0</span>
+          <svg id="settingsDropdownArrow" class="w-3.5 h-3.5 text-blue-200 dark:text-slate-400 transition-transform duration-200 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
           </svg>
         </button>
