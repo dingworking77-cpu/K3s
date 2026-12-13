@@ -39,38 +39,53 @@
         <span id="itemCount" class="font-extrabold text-base text-white">0</span>
       </div>
 
-      <!-- สวิตช์ กันซ้ำ และ เสียง -->
-      <div class="flex items-center space-x-2.5 bg-blue-700/60 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-xl border border-blue-500/40 dark:border-slate-700">
-        <!-- สวิตช์ กันซ้ำ -->
-        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none leading-none">
-          <span class="text-xs font-bold text-blue-50 dark:text-slate-200 leading-none">กันซ้ำ</span>
-          <span class="relative inline-flex items-center h-4 w-8 shrink-0">
-            <input type="checkbox" id="preventDuplicate" checked class="sr-only peer">
-            <span class="w-8 h-4 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
-          </span>
-        </label>
-
-        <div class="w-[1px] h-4 bg-blue-500/50 dark:bg-slate-600"></div>
-
-        <!-- สวิตช์ เสียง -->
-        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none leading-none">
-          <span class="text-xs font-bold text-blue-50 dark:text-slate-200 leading-none">เสียง</span>
-          <span class="relative inline-flex items-center h-4 w-8 shrink-0">
-            <input type="checkbox" id="soundEnabled" checked class="sr-only peer">
-            <span class="w-8 h-4 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
-          </span>
-        </label>
-      </div>
-
-      <!-- ปุ่ม QRชีตหลังบ้าน -->
-      <div class="flex items-center gap-1.5">
+      <!-- เมนู Drop-down รวมปุ่มตั้งค่า (กันซ้ำ, เสียง, QRชีตหลังบ้าน) -->
+      <div class="relative" id="settingsDropdownWrapper">
         <button
           type="button"
-          id="openQrModalBtn"
-          class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-900 text-xs font-extrabold px-2.5 py-1.5 rounded-xl border border-amber-300/60 flex items-center gap-1.5 transition shadow-sm shrink-0"
-          title="QRชีตหลังบ้าน">
-          <span>QRชีตหลังบ้าน</span>
+          id="settingsDropdownBtn"
+          class="bg-blue-700/80 hover:bg-blue-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-xl border border-blue-400/50 dark:border-slate-700 flex items-center space-x-1.5 text-xs font-bold text-white shadow-sm active:scale-95 transition cursor-pointer"
+          title="เมนูตั้งค่า">
+          <svg class="w-4 h-4 text-blue-200 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+          </svg>
+          <span>ตั้งค่า</span>
+          <svg id="settingsDropdownArrow" class="w-3.5 h-3.5 text-blue-200 dark:text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+          </svg>
         </button>
+
+        <!-- กล่องรายการใน Drop-down -->
+        <div id="settingsDropdownMenu" class="hidden absolute left-0 mt-2 w-52 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-2.5 z-50 space-y-2 text-slate-800 dark:text-slate-200">
+          <!-- รายการที่ 1: สวิตช์ กันซ้ำ -->
+          <label class="flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer select-none transition">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">กันซ้ำ</span>
+            <span class="relative inline-flex items-center h-5 w-9 shrink-0">
+              <input type="checkbox" id="preventDuplicate" checked class="sr-only peer">
+              <span class="w-9 h-5 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
+            </span>
+          </label>
+
+          <!-- รายการที่ 2: สวิตช์ เสียง -->
+          <label class="flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer select-none transition">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">เสียง</span>
+            <span class="relative inline-flex items-center h-5 w-9 shrink-0">
+              <input type="checkbox" id="soundEnabled" checked class="sr-only peer">
+              <span class="w-9 h-5 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
+            </span>
+          </label>
+
+          <div class="border-t border-slate-200 dark:border-slate-800 my-1"></div>
+
+          <!-- รายการที่ 3: ปุ่ม QRชีตหลังบ้าน -->
+          <button
+            type="button"
+            id="openQrModalBtn"
+            class="w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-900 text-xs font-extrabold px-3 py-2 rounded-xl border border-amber-300/60 flex items-center justify-center transition shadow-sm"
+            title="QRชีตหลังบ้าน">
+            <span>QRชีตหลังบ้าน</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -319,6 +334,38 @@
     const resetQrToSheetBtn = document.getElementById('resetQrToSheetBtn');
     const copyQrLinkBtn = document.getElementById('copyQrLinkBtn');
 
+    const settingsDropdownWrapper = document.getElementById('settingsDropdownWrapper');
+    const settingsDropdownBtn = document.getElementById('settingsDropdownBtn');
+    const settingsDropdownMenu = document.getElementById('settingsDropdownMenu');
+    const settingsDropdownArrow = document.getElementById('settingsDropdownArrow');
+
+    // เปิด/ปิดเมนู Drop-down ตั้งค่า
+    if (settingsDropdownBtn && settingsDropdownMenu) {
+      settingsDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = settingsDropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+          settingsDropdownMenu.classList.remove('hidden');
+          if (settingsDropdownArrow) settingsDropdownArrow.classList.add('rotate-180');
+        } else {
+          settingsDropdownMenu.classList.add('hidden');
+          if (settingsDropdownArrow) settingsDropdownArrow.classList.remove('rotate-180');
+          keepFocus();
+        }
+      });
+
+      // ปิด Drop-down อัตโนมัติเมื่อกดพื้นที่อื่นนอกเมนู
+      document.addEventListener('click', (e) => {
+        if (settingsDropdownWrapper && !settingsDropdownWrapper.contains(e.target)) {
+          if (!settingsDropdownMenu.classList.contains('hidden')) {
+            settingsDropdownMenu.classList.add('hidden');
+            if (settingsDropdownArrow) settingsDropdownArrow.classList.remove('rotate-180');
+            keepFocus();
+          }
+        }
+      });
+    }
+
     // ฟังก์ชันช่วยคัดลอกข้อความลง Clipboard (รองรับทั้งเบราว์เซอร์ทั่วไปและ iFrame)
     function copyTextToClipboard(text, successMsg = 'คัดลอกลิงก์เรียบร้อยแล้ว!') {
       const textArea = document.createElement('textarea');
@@ -346,6 +393,10 @@
     // เปิด Modal สร้าง QR
     if (openQrModalBtn && qrModal) {
       openQrModalBtn.addEventListener('click', () => {
+        if (settingsDropdownMenu) {
+          settingsDropdownMenu.classList.add('hidden');
+          if (settingsDropdownArrow) settingsDropdownArrow.classList.remove('rotate-180');
+        }
         if (qrTextInput) {
           qrTextInput.value = sheetURL;
           updateQrCodeImage(sheetURL);
