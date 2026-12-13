@@ -13,21 +13,55 @@
 <body class="bg-slate-50 min-h-screen flex flex-col select-none">
 
   <!-- ส่วนหัว (Header) ขนาดกะทัดรัด -->
-  <header class="bg-blue-600 text-white px-3 py-2.5 shadow-md flex items-center justify-between sticky top-0 z-40">
-    <div class="flex items-center space-x-2">
-      <div class="bg-white/10 p-1.5 rounded-lg">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 124h.01M16 16h.01M16 12h.01M8 12h.01M8 16h.01m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+  <header class="bg-blue-600 text-white px-3 py-2.5 shadow-md flex items-center justify-between gap-2 sticky top-0 z-40">
+    <!-- ฝั่งซ้าย: สแกน QR, ยอดรวม และชุดสวิตช์เปิด-ปิด -->
+    <div class="flex items-center flex-wrap gap-2.5">
+      <!-- ป้าย สแกน QR -->
+      <div class="flex items-center space-x-1.5 shrink-0">
+        <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
         </svg>
+        <span class="font-extrabold text-base tracking-tight text-white">สแกน QR</span>
       </div>
-      <div>
-        <h1 class="font-bold text-base leading-tight">สแกนพัสดุ K3S</h1>
-        <p class="text-[11px] text-blue-100 leading-tight">พร้อมยิงบาร์โค้ด</p>
+
+      <!-- ยอดรวม -->
+      <div class="bg-blue-700/90 px-2.5 py-1.5 rounded-xl border border-blue-400/50 flex items-center space-x-1.5 shrink-0 shadow-inner">
+        <span class="text-xs text-blue-200 font-medium">รวม</span>
+        <span id="itemCount" class="font-extrabold text-base text-white">0</span>
+      </div>
+
+      <!-- สวิตช์ กันซ้ำ และ เสียง -->
+      <div class="flex items-center space-x-2.5 bg-blue-700/60 px-2.5 py-1.5 rounded-xl border border-blue-500/40">
+        <!-- สวิตช์ กันซ้ำ -->
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none leading-none">
+          <span class="text-xs font-bold text-blue-50 leading-none">กันซ้ำ</span>
+          <span class="relative inline-flex items-center h-4 w-8 shrink-0">
+            <input type="checkbox" id="preventDuplicate" checked class="sr-only peer">
+            <span class="w-8 h-4 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
+          </span>
+        </label>
+
+        <div class="w-[1px] h-4 bg-blue-500/50"></div>
+
+        <!-- สวิตช์ เสียง -->
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none leading-none">
+          <span class="text-xs font-bold text-blue-50 leading-none">เสียง</span>
+          <span class="relative inline-flex items-center h-4 w-8 shrink-0">
+            <input type="checkbox" id="soundEnabled" checked class="sr-only peer">
+            <span class="w-8 h-4 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4 shadow-inner"></span>
+          </span>
+        </label>
       </div>
     </div>
-    <div class="bg-blue-700/80 px-3 py-1 rounded-xl border border-blue-500/50 flex items-center space-x-1.5">
-      <span class="text-xs text-blue-200 font-medium">รวม</span>
-      <span id="itemCount" class="font-extrabold text-base text-white">0</span>
+
+    <!-- ฝั่งขวา: หมายเหตุคำแนะนำชิดขวาสุดให้ลูกศรชี้ตรงปุ่มคีย์บอร์ดด้านล่าง -->
+    <div class="flex items-center justify-end">
+      <div class="flex items-center space-x-1.5 text-amber-100 font-semibold text-[11px] bg-blue-800/80 px-2.5 py-1.5 rounded-xl border border-blue-400/40 shadow-inner">
+        <span class="leading-tight">สแกนแล้วไม่ขึ้นเลข? กดปุ่มตามลูกศรชี้ แล้วกดย้อนกลับ 1 ครั้งเพื่อซ่อนแป้นพิมพ์</span>
+        <svg class="w-4 h-4 text-amber-300 shrink-0 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m0 0l-6-6m6 6l6-6"></path>
+        </svg>
+      </div>
     </div>
   </header>
 
@@ -39,39 +73,29 @@
         id="barcodeInput" 
         inputmode="none"
         placeholder="กดปุ่มยิงบาร์โค้ด..." 
-        class="w-full bg-slate-50 border-2 border-blue-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 rounded-xl pl-3 pr-20 py-3 text-base font-bold text-slate-800 placeholder-slate-400 outline-none transition"
+        class="w-full bg-slate-50 border-2 border-blue-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 rounded-xl pl-3 pr-24 py-3 text-base font-bold text-slate-800 placeholder-slate-400 outline-none transition"
         autocomplete="off"
       >
-      <!-- ปุ่มเปิด/ปิดคีย์บอร์ด (ขยายใหญ่พิเศษ) -->
-      <button 
-        type="button" 
-        id="keyboardToggleBtn" 
-        class="absolute right-1.5 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-800 p-3 rounded-xl shadow-md transition flex items-center justify-center"
-        title="เปิด/ปิดคีย์บอร์ด">
-        <svg id="keyboardIcon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
-        </svg>
-      </button>
-    </div>
-
-    <!-- ตัวเลือกเสริม -->
-    <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
-      <div class="flex items-center space-x-3 shrink-0">
-        <label class="flex items-center space-x-1.5 cursor-pointer py-1">
-          <input type="checkbox" id="preventDuplicate" checked class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-          <span class="text-slate-700 font-semibold">กันซ้ำ</span>
-        </label>
-        <label class="flex items-center space-x-1.5 cursor-pointer py-1">
-          <input type="checkbox" id="soundEnabled" checked class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-          <span class="text-slate-700 font-semibold">เสียง</span>
-        </label>
-      </div>
-      <div class="flex items-center space-x-1 text-blue-700 font-bold text-[11px] bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 ml-2">
-        <span class="leading-tight">หากสแกนแล้วไม่มีเลขขึ้นให้กดตรงนี้</span>
-        <svg class="w-5 h-5 text-blue-600 shrink-0 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H7M17 7V17"></path>
-        </svg>
-      </div>
+      <!-- สวิตช์เปิด/ปิดคีย์บอร์ด (ขนาดใหญ่เหมาะกับช่อง) -->
+      <label class="absolute right-2 inline-flex items-center cursor-pointer select-none" title="เปิด/ปิดคีย์บอร์ด">
+        <input type="checkbox" id="keyboardToggle" class="sr-only peer">
+        <div class="w-16 h-9 bg-rose-500 rounded-full peer peer-checked:bg-emerald-500 transition-colors duration-200 shadow-inner relative flex items-center justify-between px-2">
+          <!-- ไอคอนคีย์บอร์ดฝั่งซ้าย (แสดงตอนเปิด) -->
+          <svg class="w-4 h-4 text-white opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+          </svg>
+          <!-- ไอคอนปิดฝั่งขวา (แสดงตอนปิด) -->
+          <svg class="w-4 h-4 text-white opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </div>
+        <!-- ปุ่มวงกลมเลื่อน -->
+        <span class="absolute left-1 top-1 bg-white w-7 h-7 rounded-full shadow-md transition-transform duration-200 peer-checked:translate-x-7 flex items-center justify-center">
+          <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
+          </svg>
+        </span>
+      </label>
     </div>
   </div>
 
@@ -172,7 +196,7 @@
     const toastMessage = document.getElementById('toastMessage');
     const preventDuplicate = document.getElementById('preventDuplicate');
     const soundEnabled = document.getElementById('soundEnabled');
-    const keyboardToggleBtn = document.getElementById('keyboardToggleBtn');
+    const keyboardToggle = document.getElementById('keyboardToggle');
     
     const confirmModal = document.getElementById('confirmModal');
     const cancelClearBtn = document.getElementById('cancelClearBtn');
@@ -184,19 +208,15 @@
 
     let isKeyboardOpen = false;
 
-    // ฟังก์ชันเปิด/ปิดคีย์บอร์ด
-    if (keyboardToggleBtn && barcodeInput) {
-      keyboardToggleBtn.addEventListener('click', () => {
-        isKeyboardOpen = !isKeyboardOpen;
+    // ฟังก์ชันเปิด/ปิดคีย์บอร์ดแบบสวิตช์เลื่อน
+    if (keyboardToggle && barcodeInput) {
+      keyboardToggle.addEventListener('change', () => {
+        isKeyboardOpen = keyboardToggle.checked;
         if (isKeyboardOpen) {
           barcodeInput.removeAttribute('inputmode');
-          keyboardToggleBtn.classList.remove('bg-slate-200', 'text-slate-800');
-          keyboardToggleBtn.classList.add('bg-blue-600', 'text-white');
-          showToast('เปิดคีย์บอร์ดแล้ว (พิมพ์เองได้)', 'bg-blue-600 text-white');
+          showToast('เปิดคีย์บอร์ดแล้ว (พิมพ์เองได้)', 'bg-emerald-600 text-white');
         } else {
           barcodeInput.setAttribute('inputmode', 'none');
-          keyboardToggleBtn.classList.remove('bg-blue-600', 'text-white');
-          keyboardToggleBtn.classList.add('bg-slate-200', 'text-slate-800');
           showToast('ปิดคีย์บอร์ดแล้ว (พร้อมยิงสแกน)', 'bg-slate-800 text-white');
         }
         barcodeInput.blur();
@@ -221,59 +241,66 @@
 
     function playBeep() {
       if (!soundEnabled || !soundEnabled.checked) return;
-      try {
-        const audioCtx = getAudioContext();
-        if (!audioCtx) return;
-        
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
-        
-        // ใช้คลื่นเสียง 2 ความถี่ประสานกันเพื่อเพิ่มความดังและความคมชัดบนลำโพงเล็ก
-        osc1.type = 'square';
-        osc1.frequency.setValueAtTime(1400, audioCtx.currentTime);
-        
-        osc2.type = 'sawtooth';
-        osc2.frequency.setValueAtTime(2800, audioCtx.currentTime);
-        
-        gainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
-        
-        osc1.connect(gainNode);
-        osc2.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-        
-        osc1.start();
-        osc2.start();
-        osc1.stop(audioCtx.currentTime + 0.16);
-        osc2.stop(audioCtx.currentTime + 0.16);
-      } catch (e) {}
+      setTimeout(() => {
+        try {
+          const audioCtx = getAudioContext();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          // เล่นเสียงทำนองสำเร็จ 2 โน้ตไล่เสียงสูงขึ้น (ติ๊ง-ด่อง! C6 -> G6)
+          const notes = [
+            { freq: 1046.50, time: 0, duration: 0.10 },    // โน้ตแรก (โดสูง)
+            { freq: 1567.98, time: 0.11, duration: 0.22 }  // โน้ตสอง (ซอลสูง ลากยาวนิดหน่อยให้รู้สึกสำเร็จ)
+          ];
+
+          notes.forEach(note => {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = 'triangle'; // โทนเสียงใส กังวาน ฟังสบายหูแต่ดังชัด
+            osc.frequency.setValueAtTime(note.freq, now + note.time);
+
+            // ปรับระดับเสียงให้ดังชัดเจนและค่อยๆ เฟดลงตอนท้ายไม่ให้เสียงแตก
+            gainNode.gain.setValueAtTime(1.0, now + note.time);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + note.time + note.duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(now + note.time);
+            osc.stop(now + note.time + note.duration);
+          });
+        } catch (e) {}
+      }, 400);
     }
 
-    // ฟังก์ชันเล่นเสียงเตือนกรณีสแกนเลขซ้ำ (โทนต่ำ 2 จังหวะ ตื๊ด-ตื๊ด)
+    // ฟังก์ชันเล่นเสียงเตือนกรณีสแกนเลขซ้ำ (โทนต่ำ 2 จังหวะ ตื๊ด-ตื๊ด) หน่วงเวลา 0.4 วินาที
     function playDuplicateBeep() {
       if (!soundEnabled || !soundEnabled.checked) return;
-      try {
-        const audioCtx = getAudioContext();
-        if (!audioCtx) return;
+      setTimeout(() => {
+        try {
+          const audioCtx = getAudioContext();
+          if (!audioCtx) return;
 
-        const now = audioCtx.currentTime;
-        // เล่นเสียงโทนต่ำ 2 ครั้งติดกันเพื่อเตือนว่าเลขซ้ำ
-        [0, 0.18].forEach((offset) => {
-          const osc = audioCtx.createOscillator();
-          const gainNode = audioCtx.createGain();
+          const now = audioCtx.currentTime;
+          // เล่นเสียงโทนต่ำ 2 ครั้งติดกันเพื่อเตือนว่าเลขซ้ำ
+          [0, 0.18].forEach((offset) => {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
 
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(320, now + offset);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(320, now + offset);
 
-          gainNode.gain.setValueAtTime(1.0, now + offset);
+            gainNode.gain.setValueAtTime(1.0, now + offset);
 
-          osc.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
 
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.13);
-        });
-      } catch (e) {}
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.13);
+          });
+        } catch (e) {}
+      }, 400);
     }
 
     // ปลุกระบบเสียงทันทีที่มีการแตะหน้าจอครั้งแรก
